@@ -18,5 +18,11 @@ const verifyToken = (req, res, next) => {
     return res.status(401).send({ message: "unauthorize access" });
   }
   const token = req.headers.authorization.split(" ")[1];
-  next();
+  jwt.verify(token, process.env.ACCESS_TOKEN, (err, decoded) => {
+    if (err) {
+      return res.status(401).send({ message: "unauthorize access" });
+    }
+    req.decoded = decoded;
+    next();
+  });
 };
