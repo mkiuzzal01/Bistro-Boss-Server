@@ -37,3 +37,12 @@ const client = new MongoClient(uri, {
     deprecationErrors: true,
   },
 });
+
+async function run() {
+  try {
+    // await client.connect();
+    const menuCollection = client.db("Bistro-Boss").collection("Menu");
+    const reviewCollection = client.db("Bistro-Boss").collection("Reviews");
+
+  } finally {}
+}
