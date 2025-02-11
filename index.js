@@ -43,6 +43,9 @@ async function run() {
     // await client.connect();
     const menuCollection = client.db("Bistro-Boss").collection("Menu");
     const reviewCollection = client.db("Bistro-Boss").collection("Reviews");
+    const addCardCollection = client.db("Bistro-Boss").collection("addCarts");
+    const userCollection = client.db("Bistro-Boss").collection("Users");
+    const paymentsCollection = client.db("Bistro-Boss").collection("Payments");
 
   } finally {}
 }
