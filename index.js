@@ -47,5 +47,14 @@ async function run() {
     const userCollection = client.db("Bistro-Boss").collection("Users");
     const paymentsCollection = client.db("Bistro-Boss").collection("Payments");
 
+    //Token Generate
+    app.post("/jwt", async (req, res) => {
+      const user = req.body;
+      const token = jwt.sign(user, process.env.ACCESS_TOKEN, {
+        expiresIn: "1h",
+      });
+      res.send({ token });
+    });
+
   } finally {}
 }
