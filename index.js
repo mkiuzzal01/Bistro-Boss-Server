@@ -55,6 +55,13 @@ async function run() {
       });
       res.send({ token });
     });
-
+    //use Verify Admin
+    const verifyAdmin = async (req, res, next) => {
+      const email = req.decoded?.email;
+      const query = { email: email };
+      const result = await userCollection.findOne(query);
+      const isAmin = result?.Role === "Admin";
+      next();
+    };
   } finally {}
 }
