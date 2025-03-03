@@ -61,7 +61,11 @@ async function run() {
       const query = { email: email };
       const result = await userCollection.findOne(query);
       const isAmin = result?.Role === "Admin";
+      if (!isAmin) {
+        return res.status(403).send({ message: "forbidden access" });
+      }
       next();
     };
+
   } finally {}
 }
