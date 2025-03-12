@@ -73,5 +73,13 @@ async function run() {
       res.send(result);
     });
 
+    //Check Admin
+    app.get("/users/Admin/:email", verifyToken, async (req, res) => {
+      const email = req.params.email;
+      if (email !== req.decoded.email) {
+        return res.status(403).send({ massage: "forbidden access" });
+      }
+      res.send({ admin: false });
+    });
   } finally {}
 }
