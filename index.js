@@ -79,7 +79,13 @@ async function run() {
       if (email !== req.decoded.email) {
         return res.status(403).send({ massage: "forbidden access" });
       }
-      res.send({ admin: false });
-    });
+      const query = { email: email };
+      const result = await userCollection.findOne(query);
+      let admin = false;
+      if (result) {
+        admin = result?.Role === "Admin";
+      }
+      res.send({ admin });
+
   } finally {}
 }
