@@ -86,6 +86,15 @@ async function run() {
         admin = result?.Role === "Admin";
       }
       res.send({ admin });
+    });
 
+    app.post("/users", async (req, res) => {
+      const info = req.body;
+      const query = { email: info.email };
+      const existingUser = await userCollection.findOne(query);
+      if (existingUser) {
+        return res.send({ message: "User Already Exits", insertedId: null });
+      res.send({ insertedId: null });
+    });
   } finally {}
 }
