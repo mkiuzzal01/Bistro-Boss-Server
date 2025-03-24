@@ -94,7 +94,9 @@ async function run() {
       const existingUser = await userCollection.findOne(query);
       if (existingUser) {
         return res.send({ message: "User Already Exits", insertedId: null });
-      res.send({ insertedId: null });
-    });
+      }
+      const result = await userCollection.insertOne(info);
+      res.send(result);
+
   } finally {}
 }
