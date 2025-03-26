@@ -97,6 +97,20 @@ async function run() {
       }
       const result = await userCollection.insertOne(info);
       res.send(result);
+    });
 
+    app.patch(
+      "/users/Admin/:id",
+      verifyToken,
+      verifyAdmin,
+      async (req, res) => {
+        const id = req.params.id;
+        const filter = { _id: new ObjectId(id) };
+        const updatedDoc = {
+          $set: { Role: "Admin" },
+        };
+        res.send({ modifiedCount: 0 });
+      }
+    );
   } finally {}
 }
