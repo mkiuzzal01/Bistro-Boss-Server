@@ -109,8 +109,10 @@ async function run() {
         const updatedDoc = {
           $set: { Role: "Admin" },
         };
-        res.send({ modifiedCount: 0 });
+        const result = await userCollection.updateOne(filter, updatedDoc);
+        res.send(result);
       }
     );
+
   } finally {}
 }
