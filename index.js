@@ -143,7 +143,9 @@ async function run() {
       };
       const result = await menuCollection.updateOne(filter, updatedDoc);
       res.send(result);
-      res.send({ modifiedCount: 0 });
     });
+
+    app.post("/menu", verifyToken, verifyAdmin, async (req, res) => {
+
   } finally {}
 }
