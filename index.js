@@ -146,6 +146,13 @@ async function run() {
     });
 
     app.post("/menu", verifyToken, verifyAdmin, async (req, res) => {
+      const food = req.body;
+      const query = { ...food };
+      const result = await menuCollection.insertOne(query);
+      res.send(result);
+    });
+
+    app.delete("/menu/:id", verifyToken, verifyAdmin, async (req, res) => {
 
   } finally {}
 }
