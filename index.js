@@ -160,6 +160,17 @@ async function run() {
     });
 
     //Cart Related Api
+    app.get("/carts", async (req, res) => {
+      const email = req.query.email;
+      let query = {};
+      if (email) {
+        query = { email };
+      }
+      const result = await addCardCollection.find(query).toArray();
+      res.send(result);
+    });
+
+    app.post("/carts", async (req, res) => {
 
   } finally {}
 }
