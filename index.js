@@ -171,6 +171,12 @@ async function run() {
     });
 
     app.post("/carts", async (req, res) => {
+      const item = req.body;
+      const result = await addCardCollection.insertOne(item);
+      res.send(result);
+    });
+
+    app.delete("/item-delete/:id", verifyToken, async (req, res) => {
 
   } finally {}
 }
