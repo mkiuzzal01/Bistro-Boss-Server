@@ -177,6 +177,14 @@ async function run() {
     });
 
     app.delete("/item-delete/:id", verifyToken, async (req, res) => {
+      const id = req.params.id;
+      console.log("id", id);
+      const query = { _id: new ObjectId(id) };
+      const result = await addCardCollection.deleteOne(query);
+      res.send(result);
+    });
+
+    //Payment Related API
 
   } finally {}
 }
