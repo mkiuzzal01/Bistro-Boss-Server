@@ -185,6 +185,16 @@ async function run() {
     });
 
     //Payment Related API
-
+    app.post("/create-payment-intent", async (req, res) => {
+      const { totalPrice } = req.body;
+      const amount = parseInt(totalPrice * 100);
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: amount,
+        currency: "usd",
+        payment_method_types: ["card"],
+      });
+      res.send({
+      res.send({ clientSecret: null });
+    });
   } finally {}
 }
