@@ -194,7 +194,10 @@ async function run() {
         payment_method_types: ["card"],
       });
       res.send({
-      res.send({ clientSecret: null });
+        clientSecret: paymentIntent.client_secret,
+      });
     });
+
+
   } finally {}
 }
