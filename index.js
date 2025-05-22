@@ -198,6 +198,12 @@ async function run() {
       });
     });
 
-
+    app.post("/payments", async (req, res) => {
+      const info = req.body;
+      const result = await paymentsCollection.insertOne(info);
+      const query = {
+        _id: {
+      res.send({ result });
+    });
   } finally {}
 }
