@@ -203,7 +203,15 @@ async function run() {
       const result = await paymentsCollection.insertOne(info);
       const query = {
         _id: {
-      res.send({ result });
+          $in: info.cardIds.map((id) => new ObjectId(id)),
+        },
+      };
+      const deleteResult = await addCardCollection.deleteMany(query);
+      res.send({ result, deleteResult });
     });
+
+    app.get("/payments-history/:email", verifyToken, async (req, res) => {
+      const email = req.params.email;
+
   } finally {}
 }
