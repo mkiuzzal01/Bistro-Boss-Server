@@ -212,6 +212,12 @@ async function run() {
 
     app.get("/payments-history/:email", verifyToken, async (req, res) => {
       const email = req.params.email;
-
+      if (email !== req.decoded.email)
+        return res.status(403).send({ message: "forbidden access" });
+      const query = { email };
+      const result = await paymentsCollection.find(query).toArray();
+      res.send(result);
+      res.send([]);
+    });
   } finally {}
 }
