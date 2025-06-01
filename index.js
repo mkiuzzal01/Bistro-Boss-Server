@@ -217,7 +217,10 @@ async function run() {
       const query = { email };
       const result = await paymentsCollection.find(query).toArray();
       res.send(result);
-      res.send([]);
     });
+
+    //Admin analytics
+    app.get('/admin-stats', verifyToken,verifyAdmin,async(req,res)=>{
+
   } finally {}
 }
