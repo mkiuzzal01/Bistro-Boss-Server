@@ -221,6 +221,15 @@ async function run() {
 
     //Admin analytics
     app.get('/admin-stats', verifyToken,verifyAdmin,async(req,res)=>{
+      const users = await userCollection.estimatedDocumentCount();
+      const menus = await menuCollection.estimatedDocumentCount();
+      const payments = await paymentsCollection.estimatedDocumentCount();
+      const result = await paymentsCollection.aggregate([
+        {
+          $group:{
+            _id:null,
 
+      res.send({users,menus,payments});
+    })
   } finally {}
 }
