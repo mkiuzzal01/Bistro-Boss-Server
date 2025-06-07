@@ -228,8 +228,20 @@ async function run() {
         {
           $group:{
             _id:null,
+            totalRevenue:{
+             $sum:'$price'
+            }
+          }
+        }
+      ]).toArray();
+      const revenue = result.length > 0 ? result [0].totalRevenue:0;
 
-      res.send({users,menus,payments});
+      res.send({users,menus,payments,revenue});
     })
+
+    //using aggregate pipeline
+    app.get('/order-stats', verifyToken,verifyAdmin, async (req,res)=>{
+      const result = await paymentsCollection.aggregate([
+
   } finally {}
 }
