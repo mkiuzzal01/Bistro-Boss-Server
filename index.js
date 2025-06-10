@@ -242,6 +242,26 @@ async function run() {
     //using aggregate pipeline
     app.get('/order-stats', verifyToken,verifyAdmin, async (req,res)=>{
       const result = await paymentsCollection.aggregate([
+        //convert id to objectID because only id cannot find,then unwind.  
+        {
+          $project: {
+            menuIds: {
+              $map: {
+                input: "$menuIds",
+                as: "id",
+                in: { $convert: { input: "$$id", to: "objectId", onError: "$$id", onNull: "$$id" } }
+              }
+            }
+          }
+        },
+        {
+          $unwind:'$menuIds'
+        },
+        {
+          $lookup:{
 
+      ]).toArray();
+      res.send(result);
+    })
   } finally {}
 }
