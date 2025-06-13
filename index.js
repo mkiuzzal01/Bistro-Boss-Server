@@ -259,6 +259,19 @@ async function run() {
         },
         {
           $lookup:{
+            from:'Menu',
+            localField:'menuIds',
+            foreignField:'_id',
+            as:'menuItems'
+          }
+        },
+        {
+          $unwind:'$menuItems'
+        },
+        {
+          $group:{
+            _id:'$menuItems.category',
+            quantity:{$sum: 1},
 
       ]).toArray();
       res.send(result);
