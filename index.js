@@ -296,5 +296,4 @@ async function run() {
     // await client.close();
   }
 }
-  } finally {}
-}
+run().catch(console.dir);
