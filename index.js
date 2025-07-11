@@ -301,3 +301,6 @@ run().catch(console.dir);
 app.get("/", async (req, res) => {
   res.send(`Bistro-Boss is running`);
 });
+app.listen(port, () => {
+  console.log(`Bistro-Boss is running on:${port}`);
+});
