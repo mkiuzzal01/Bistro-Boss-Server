@@ -14,3 +14,6 @@ REST API backend for the Bistro Boss restaurant platform built with Express, Mon
 - `ACCESS_TOKEN` — Secret used to sign and verify JWT tokens
 - `PAYMENT_SECRET` — Stripe secret API key
 - `PORT` — Server listening port (defaults to `5000`)
+
+## Deployment
+Includes `vercel.json` routing all endpoints through `./index.js` using `@vercel/node`.
