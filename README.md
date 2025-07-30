@@ -17,3 +17,9 @@ REST API backend for the Bistro Boss restaurant platform built with Express, Mon
 
 ## Deployment
 Includes `vercel.json` routing all endpoints through `./index.js` using `@vercel/node`.
+
+## Run Locally
+```bash
+npm install
+npm start
+```
